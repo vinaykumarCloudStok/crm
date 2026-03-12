@@ -1,3 +1,5 @@
+ eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 import { useState, useCallback, useEffect } from "react";
 
 const S = () => (
@@ -261,13 +263,13 @@ const STC = {Discovery:"bb",Proposal:"ba",Negotiation:"bv","Contract Sent":"bc",
 const RLC = {"Champion":"bg","Decision Maker":"bb","Influencer":"bv","Blocker":"br","End User":"bm"};
 
 /* ─── SHARED ─────────────────────────────────────────── */
-const Score = ({v}) => {
+const Score = ({ v }: { v: number }) => {
   const c = v>=75?"sh":v>=40?"sw":"sc";
   const d = v>=75?"●":v>=40?"◑":"○";
   return <span className={`score ${c}`}>{d} {v}</span>;
 };
 
-const Ring = ({v}) => {
+const Ring = ({ v }: { v: number }) => {
   const r=13,c=2*Math.PI*r,f=(v/100)*c;
   const col=v>=75?"var(--gn)":v>=40?"var(--am)":"var(--rd)";
   return (
